@@ -24,7 +24,7 @@
     "sharp": "^0.35.5",
     "@hono/vite-dev-server": {
       "@hono/node-server": "2.1.6",
-      "minimatch": "11.0.1"
+      "minimatch": "11.0.10"
     }
   }
 }
