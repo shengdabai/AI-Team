@@ -58,7 +58,7 @@ Ten providers are wired into the proxy and the model picker — use any `@`-name
 | **Kimi Moonshot** | `@moonshot-v2-auto` · `@moonshot-v1-128k` |
 | **Zhipu GLM 智谱** | `@glm-5-plus` · `@glm-4-flash` |
 
-You can also add **any OpenAI-compatible API** as a custom model from Settings.
+You can also add an OpenAI-compatible endpoint using HTTPS or loopback HTTP as a custom model from Settings.
 
 ## 🧱 Tech Stack
 
@@ -76,14 +76,15 @@ HTML/text responses at 1 MiB. See the Chinese security section below for configu
 
 ## 🚀 Quick Start
 
+With Node.js 24, run the following from the repository root:
+
 ```bash
 npm ci
-npm run dev
+npm run build
 npm run preview
-
-# Deploy to your own Cloudflare Pages
-npm run deploy
 ```
+
+Open the local URL printed by Wrangler to inspect the interface and settings without entering a key. Built-in models use the server proxy, which stays disabled by default even after you enter a key. If you configure and call a custom model, the browser sends the configured key and chat history directly to the selected endpoint. For a cross-origin endpoint, configure its CORS policy to allow the page’s origin, `POST`, and the `Authorization` and `Content-Type` request headers. Use `npm test` to exercise the chat and proxy logic with simulated upstream services.
 
 No `.env` file is needed for the app itself — API keys are entered in the in-app **Settings ⚙️** panel and kept in page memory only. Example placeholders:
 
@@ -144,7 +145,7 @@ Released under the MIT License.
 
 # AI Team Hub 🤖
 
-**[English](#ai-team-hub-) | 中文**
+**[English](#ai-team) | 中文**
 
 [![Last commit](https://img.shields.io/github/last-commit/shengdabai/AI-Team?style=flat-square)](https://github.com/shengdabai/AI-Team/commits)
 [![Stars](https://img.shields.io/github/stars/shengdabai/AI-Team?style=social)](https://github.com/shengdabai/AI-Team/stargazers)
@@ -160,7 +161,7 @@ Released under the MIT License.
 
 ## 为什么做它
 
-为了对比答案在五个 AI 产品之间反复切标签页,太累。大多数所谓"多模型"工具又把你锁死在某一家厂商的路由上。AI Team Hub 把所有主流厂商统一到一套 `@` 提及语法之下,把 API 密钥留在 **你的** 浏览器里(永不上服务器),还加了单一聊天应用都没有的一招:让模型之间 **互相对话**。
+为了对比答案在五个 AI 产品之间反复切标签页,太累。大多数所谓"多模型"工具又把你锁死在某一家厂商的路由上。AI Team Hub 把所有主流厂商统一到一套 `@` 提及语法之下,不持久化保存 API 密钥（调用时随请求发送）,还加了单一聊天应用都没有的一招:让模型之间 **互相对话**。
 
 ## 它是什么
 
@@ -179,7 +180,7 @@ Released under the MIT License.
 - **🪄 GPTs 导入** — 目前仅导入 OpenAI Assistants 列表，尚未实现 Assistants 对话；提及时会保留输入并提示选择普通模型。
 - **📚 内容导入** — 把 GetNote / NotebookLM 的笔记作为可复用上下文引入。
 - **💾 本地历史 + Markdown 导出** — 对话自动存浏览器;任意频道一键导出 Markdown。
-- **⚙️ 自定义模型** — 添加任何 OpenAI 兼容端点,自定义模型 ID 和密钥。
+- **⚙️ 自定义模型** — 添加使用 HTTPS 或回环 HTTP 的 OpenAI 兼容端点，设置模型 ID 和密钥。
 
 ## 🤝 支持的模型
 
@@ -198,7 +199,7 @@ Released under the MIT License.
 | **Kimi Moonshot** | `@moonshot-v2-auto` · `@moonshot-v1-128k` |
 | **智谱 GLM** | `@glm-5-plus` · `@glm-4-flash` |
 
-你也可以在设置里添加 **任何 OpenAI 兼容 API** 作为自定义模型。
+你也可以在设置里添加 使用 HTTPS 或回环 HTTP 的 OpenAI 兼容端点 作为自定义模型。
 
 ## 🧱 技术栈
 
@@ -250,9 +251,9 @@ npm ci
 npm run build
 npm run preview
 
-# 4. 部署到你自己的 Cloudflare Pages
-npm run deploy
 ```
+
+使用 Node.js 24，从 Wrangler 输出的本地地址打开页面。不填密钥即可查看界面和设置。内置模型走服务端代理，填写 API Key 不会打开默认关闭的代理。配置并调用自定义模型时，浏览器会把所填密钥和对话历史直接发给指定端点。如果端点与页面不同源，端点的跨域资源共享（CORS）策略必须允许当前页面的来源、`POST` 方法，以及 `Authorization` 和 `Content-Type` 请求头。要验证对话和代理逻辑，另运行 `npm test`；测试使用模拟上游。
 
 ---
 
