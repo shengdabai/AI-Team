@@ -76,14 +76,15 @@ HTML/text responses at 1 MiB. See the Chinese security section below for configu
 
 ## 🚀 Quick Start
 
+With Node.js 24, run the following from the repository root:
+
 ```bash
 npm ci
-npm run dev
+npm run build
 npm run preview
-
-# Deploy to your own Cloudflare Pages
-npm run deploy
 ```
+
+Open the local URL printed by Wrangler to inspect the interface and settings. This is a UI preview, not a live model demo: by default, the proxy does not forward provider requests even if you enter a key. Run `npm test` separately to exercise the chat and proxy logic with simulated upstream services.
 
 No `.env` file is needed for the app itself — API keys are entered in the in-app **Settings ⚙️** panel and kept in page memory only. Example placeholders:
 
@@ -250,9 +251,9 @@ npm ci
 npm run build
 npm run preview
 
-# 4. 部署到你自己的 Cloudflare Pages
-npm run deploy
 ```
+
+使用 Node.js 24，从 Wrangler 输出的本地地址打开页面。默认只能查看界面和设置；填写 API Key 不会启用代理，也不会让此预览变成真实模型演示。要验证对话和代理逻辑，另运行 `npm test`；测试使用模拟上游。
 
 ---
 
