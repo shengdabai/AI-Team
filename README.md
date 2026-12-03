@@ -84,7 +84,7 @@ npm run build
 npm run preview
 ```
 
-Open the local URL printed by Wrangler to inspect the interface and settings without entering a key. Built-in models use the server proxy, which stays disabled by default even after you enter a key. If you configure and call a custom model, the browser sends the configured key and chat history directly to the selected endpoint. Use `npm test` to exercise the chat and proxy logic with simulated upstream services.
+Open the local URL printed by Wrangler to inspect the interface and settings without entering a key. Built-in models use the server proxy, which stays disabled by default even after you enter a key. If you configure and call a custom model, the browser sends the configured key and chat history directly to the selected endpoint. For a cross-origin endpoint, configure its CORS policy to allow the page’s origin, `POST`, and the `Authorization` and `Content-Type` request headers. Use `npm test` to exercise the chat and proxy logic with simulated upstream services.
 
 No `.env` file is needed for the app itself — API keys are entered in the in-app **Settings ⚙️** panel and kept in page memory only. Example placeholders:
 
@@ -253,7 +253,7 @@ npm run preview
 
 ```
 
-使用 Node.js 24，从 Wrangler 输出的本地地址打开页面。不填密钥即可查看界面和设置。内置模型走服务端代理，填写 API Key 不会打开默认关闭的代理。配置并调用自定义模型时，浏览器会把所填密钥和对话历史直接发给指定端点。要验证对话和代理逻辑，另运行 `npm test`；测试使用模拟上游。
+使用 Node.js 24，从 Wrangler 输出的本地地址打开页面。不填密钥即可查看界面和设置。内置模型走服务端代理，填写 API Key 不会打开默认关闭的代理。配置并调用自定义模型时，浏览器会把所填密钥和对话历史直接发给指定端点。如果端点与页面不同源，端点的跨域资源共享（CORS）策略必须允许当前页面的来源、`POST` 方法，以及 `Authorization` 和 `Content-Type` 请求头。要验证对话和代理逻辑，另运行 `npm test`；测试使用模拟上游。
 
 ---
 
